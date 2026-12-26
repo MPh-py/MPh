@@ -29,7 +29,7 @@ dependencies = [
 
 [dependency-groups]
 test = [
-    'Ruff         >= 0.16',
+    'Ruff         >= 0.17',
     'basedPyright >= 1.29',
     'pyTest       >= 8',
     'pyTest-cov   >= 7',
@@ -107,14 +107,14 @@ include = [
         'missing-whitespace-around-arithmetic-operator',
         'missing-whitespace',
         'multiple-spaces-after-comma',
-        'unexpected-spaces-around-keyword-parameter-equals',
+        'unexpected-spaces-around-argument-or-parameter-equals',
         'multiple-spaces-before-keyword',
-        'assert-raises-exception',
+        'assert-raises-exception-or-base-exception',
         'no-explicit-stacklevel',
         'unnecessary-comprehension',
         'needless-bool',
         'suppressible-exception',
-        'if-else-block-instead-of-if-exp',
+        'if-else-assignment-to-same-variable',
         'uncapitalized-environment-variables',
         'pytest-raises-too-broad',
         'pytest-raises-with-multiple-statements',
