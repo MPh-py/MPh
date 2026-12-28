@@ -28,17 +28,14 @@ jobs:
       - name: Install UV.
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
 
-      - name: Install package.
-        run:  uv sync
-
       - name: Lint code.
-        run:  uv run ruff check
+        run:  uv run --no-dev --group test ruff check
 
       - name: Check types.
-        run:  uv run basedpyright
+        run:  uv run --no-dev --group test basedpyright
 
       - name: Run tests.
-        run:  uv run tools/run_tests.py config
+        run:  uv run --no-dev --group test tools/run_tests.py config
         # We only run the very small part of the test suite that doesn't
         # require Comsol to be installed. This essentially just tests that
         # the library can be successfully imported, but not much more.
@@ -59,8 +56,5 @@ jobs:
       - name: Install UV.
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
 
-      - name: Install package.
-        run:  uv sync --group docs
-
       - name: Render documentation.
-        run:  uv run sphinx-build --fail-on-warning docs build/docs
+        run:  uv run --no-dev --group docs sphinx-build --fail-on-warning docs build/docs

@@ -1,8 +1,8 @@
 ﻿## Developer tools
 
-These are simple helper scripts to run the various development tools, such
-as the test suite, the type checker, code linter, and documentation builder.
-See the doc-strings of the individual scripts for details.
+These are helper scripts for some dev tasks defined in the top-level
+`justfile`, such as for running the test suite in a specific order. See the
+doc-strings of the individual scripts for details.
 
 
 ### Local development
@@ -18,11 +18,6 @@ and run `uv sync` in the project root folder. It will create a virtual
 environment in the `.venv` folder with all dependencies installed in it, as
 defined in `pyproject.toml`.
 
-Run any of the dev tools via the helper scripts in the `tools` folder. For
-example `uv run tools/lint_code.py` to lint the code for quality issues (same
-as `uv run ruff check`), `uv run tools/check_types.py` to check type
-annotations, etc.
-
 Alternatively, you may also install from source into an existing virtual
 environment or even the global Python environment with `uv pip install --group
 dev --editable .`. The `--editable` flag makes it so that all code changes take
@@ -32,8 +27,12 @@ When using Pip, follow the standard workflow: Create a virtual Python
 environment with `python -m venv .venv`, activate it, and install the project
 in it with `pip install --group dev --editable .`
 
-[UV]:  https://docs.astral.sh/uv
-[Pip]: https://pip.pypa.io
+Run dev tasks via the [Just] command runner, for example `uv run just test`.
+List all dev tasks with `uv run just --list`.
+
+[UV]:   https://docs.astral.sh/uv
+[Pip]:  https://pip.pypa.io
+[Just]: https://just.systems
 
 
 ### Releasing a new version
@@ -43,11 +42,7 @@ in it with `pip install --group dev --editable .`
 - Add dedicated commit for the version bump.
 - Run tests:
   ```shell
-  ❯ uv run tools/lint_code.py
-  ❯ uv run tools/check_types.py
-  ❯ uv run tools/render_docs.py
-  ❯ uv run tools/build_wheel.py
-  ❯ uv run tools/run_tests.py
+  ❯ uv run just check
   ```
 - Create pull request and merge.
 - Check latest documentation build on Read-the-Docs.

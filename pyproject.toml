@@ -40,6 +40,7 @@ docs = [
     'Furo        >= 2024',
 ]
 dev = [
+    'rust-Just >= 1',
     {include-group = 'test'},
     {include-group = 'docs'},
 ]
