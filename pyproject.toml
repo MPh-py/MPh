@@ -21,7 +21,7 @@ license = "MIT"
 license-files = ["license.txt"]
 readme = "PyPI.md"
 
-requires-python = ">= 3.10"
+requires-python = ">= 3.11"
 dependencies = [
     "JPype1",
     "NumPy",
@@ -64,9 +64,8 @@ module-root = "."
 # Code linter: Ruff
 
 [tool.ruff]
-line-length    = 79
-indent-width   = 4
-target-version = "py310"
+line-length  = 79
+indent-width = 4
 include = [
     "mph/*.py",
     "tests/*.py",
