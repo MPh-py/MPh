@@ -1,4 +1,4 @@
-﻿# Publish new GitHub release on PyPI.
+﻿# Publish wheel on PyPI.
 name: Publish release
 
 on: [workflow_dispatch]
@@ -10,21 +10,21 @@ jobs:
       steps:
 
         - name: Check out code.
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
 
         - name: Install Python.
-          uses: actions/setup-python@v6
+          uses: actions/setup-python@v7
           with:
-            python-version: "3.14"
+            python-version: "3.15"
 
         - name: Install UV.
-          uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d
+          uses: astral-sh/setup-uv@v10.4.2
 
         - name: Build wheel.
           run:  uv build --wheel --out-dir build/wheel
 
         - name: Store wheel.
-          uses: actions/upload-artifact@v4
+          uses: actions/upload-artifact@v7
           with:
             name: wheel
             path: build/wheel
@@ -42,7 +42,7 @@ jobs:
       steps:
 
         - name: Download wheel.
-          uses: actions/download-artifact@v5
+          uses: actions/download-artifact@v8
           with:
             name: wheel
             path: build/wheel
