@@ -769,7 +769,7 @@ def tag_pattern(feature_path: Sequence[str]):
 def cast(
     value: None | Node | bool | int | integer | float | str | Path
            | list | tuple | NDArray
-) -> JBoolean | JInt | JDouble | JString | JArray | None:
+) -> JBoolean | JInt | JDouble | JString | JArray | None:  # type: ignore[reportInvalidTypeForm]
     """Casts a value from its Python data type to a suitable Java data type."""
     if isinstance(value, Node):
         return JString(value.tag())
