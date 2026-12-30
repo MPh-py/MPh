@@ -440,7 +440,7 @@ class Node:
 
     def select(self,
         entity: Literal['all'] | None
-                | int | Node
+                | int | integer | Node
                 | Sequence[int] | NDArray[integer],
     ):
         """
