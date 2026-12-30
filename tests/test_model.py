@@ -670,7 +670,7 @@ def test_save():
     assert 'function out = model' in (tmpdir/'model.m').read_text()
     model.save(tmpdir/'model.vba')
     assert (tmpdir/'model.vba').exists()
-    assert 'Sub run()' in (tmpdir/'model.vba').read_text()
+    assert 'Sub run()' in (tmpdir/'model.vba').read_text(encoding='locale')
     with logging_disabled():
         with raises(ValueError):
             model.save(tmpdir/'model.invalid')
